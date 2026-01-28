@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Zen Kawaii Palette */
+  --ink: #2D3047;
+  --ink-light: #4A4E69;
+  --sake: #FDF6EC;
+  --sake-warm: #F8ECD4;
+  --matcha: #7CB69D;
+  --matcha-deep: #5A9A7D;
+  --coral: #F0826C;
+  --coral-soft: #F4A394;
+  --lavender: #C4B1D4;
+  --lavender-soft: #DDD3E8;
+  --blush: #F5C6C2;
+  --gold: #D4A853;
+  --gold-soft: #E8CC8A;
+  --cloud: #FFFFFF;
+  --shadow-zen: rgba(45, 48, 71, 0.08);
+  --shadow-deep: rgba(45, 48, 71, 0.15);
+
+  /* Cat Colors */
+  --fur-orange: #E8985E;
+  --fur-orange-light: #F0B882;
+  --fur-cream: #FDE8C8;
+  --nose-pink: #E8918E;
+  --cheek-pink: #F5B5B0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Nunito', system-ui, sans-serif;
+  background-color: var(--sake);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+/* Paper texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(124, 182, 157, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(196, 177, 212, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(240, 130, 108, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle noise texture */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h1, h2, h3 {
+  font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+}
+
+/* Selection color */
+::selection {
+  background: var(--blush);
+  color: var(--ink);
+}

@@ -1,0 +1,503 @@
+/* ============================
+   ZEN KAWAII THEME
+   Cat Feeding Game
+   ============================ */
+
+/* ---- Game Scene ---- */
+.game-scene {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 2rem;
+  background: linear-gradient(
+    170deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(253, 246, 236, 0.9) 40%,
+    rgba(248, 236, 212, 0.85) 100%
+  );
+  border-radius: 32px;
+  box-shadow:
+    0 4px 24px var(--shadow-zen),
+    0 16px 48px var(--shadow-deep),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(212, 168, 83, 0.15);
+  backdrop-filter: blur(12px);
+}
+
+/* Decorative top border */
+.game-scene::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--matcha) 25%,
+    var(--coral) 50%,
+    var(--lavender) 75%,
+    transparent 100%
+  );
+  border-radius: 0 0 4px 4px;
+  opacity: 0.6;
+}
+
+/* ---- Sakura Petal ---- */
+.sakura-petal {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sakura-petal::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 30% 30%, var(--blush) 0%, var(--coral-soft) 100%);
+  border-radius: 50% 0 50% 0;
+  opacity: 0.5;
+}
+
+/* ---- Title ---- */
+.game-title {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.game-subtitle {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ink-light);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* ---- Sprite Cat ---- */
+.cat-sprite-wrapper {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---- Food Bowl ---- */
+.food-bowl-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ceramic-bowl {
+  position: relative;
+  width: 100px;
+  height: 44px;
+  background: linear-gradient(
+    to bottom,
+    #E8DDD0 0%,
+    #D4C5B2 40%,
+    #C7B69E 100%
+  );
+  border-radius: 8px 8px 40% 40%;
+  overflow: hidden;
+  box-shadow:
+    inset 0 -4px 8px rgba(0, 0, 0, 0.06),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 2px solid rgba(180, 165, 145, 0.4);
+}
+
+/* Bowl rim */
+.ceramic-bowl::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(
+    to bottom,
+    #DDD2C4,
+    transparent
+  );
+  border-radius: 8px 8px 0 0;
+}
+
+/* Bowl decoration stripe */
+.ceramic-bowl::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: var(--matcha);
+  opacity: 0.3;
+  border-radius: 2px;
+}
+
+/* Food inside bowl */
+.bowl-food {
+  position: absolute;
+  bottom: 4px;
+  left: 8px;
+  right: 8px;
+  border-radius: 0 0 35% 35%;
+  transition: height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bowl-food.fish {
+  background: linear-gradient(
+    to top,
+    #E88B6E 0%,
+    #F0A08A 50%,
+    #F4B8A8 100%
+  );
+}
+
+.bowl-food.treat {
+  background: linear-gradient(
+    to top,
+    #D4A853 0%,
+    #E8CC8A 50%,
+    #F0DCA4 100%
+  );
+}
+
+.bowl-food.empty {
+  height: 0;
+}
+
+.bowl-food.low {
+  height: 30%;
+}
+
+.bowl-food.half {
+  height: 50%;
+}
+
+.bowl-food.full {
+  height: 70%;
+}
+
+/* ---- Feed Button ---- */
+.feed-button {
+  position: relative;
+  padding: 14px 36px;
+  background: linear-gradient(
+    135deg,
+    var(--coral) 0%,
+    var(--coral-soft) 100%
+  );
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow:
+    0 4px 14px rgba(240, 130, 108, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  outline: none;
+}
+
+.feed-button:hover:not(:disabled) {
+  box-shadow:
+    0 6px 20px rgba(240, 130, 108, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.feed-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+  box-shadow:
+    0 2px 8px rgba(240, 130, 108, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.feed-button:disabled {
+  background: linear-gradient(
+    135deg,
+    var(--lavender) 0%,
+    var(--lavender-soft) 100%
+  );
+  cursor: not-allowed;
+  opacity: 0.7;
+  box-shadow:
+    0 2px 8px rgba(196, 177, 212, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.feed-button:focus-visible {
+  box-shadow:
+    0 0 0 3px var(--sake),
+    0 0 0 5px var(--coral),
+    0 4px 14px rgba(240, 130, 108, 0.35);
+}
+
+/* ---- Hunger Meter ---- */
+.hunger-meter {
+  width: 100%;
+  max-width: 160px;
+  height: 8px;
+  background: var(--sake-warm);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 168, 83, 0.15);
+}
+
+.hunger-meter-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: linear-gradient(
+    90deg,
+    var(--matcha) 0%,
+    var(--gold) 60%,
+    var(--coral) 100%
+  );
+}
+
+/* ---- Stats Bar ---- */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(253, 246, 236, 0.6);
+  border-radius: 16px;
+  border: 1px solid rgba(212, 168, 83, 0.1);
+}
+
+.stat-label {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-light);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stat-value {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+
+/* ---- Mood Badge ---- */
+.mood-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.mood-badge.idle {
+  background: rgba(124, 182, 157, 0.15);
+  color: var(--matcha-deep);
+}
+
+.mood-badge.hungry {
+  background: rgba(240, 130, 108, 0.15);
+  color: var(--coral);
+}
+
+.mood-badge.eating {
+  background: rgba(212, 168, 83, 0.15);
+  color: var(--gold);
+}
+
+.mood-badge.happy {
+  background: rgba(196, 177, 212, 0.15);
+  color: #8B6FAE;
+}
+
+.mood-badge.playing {
+  background: rgba(157, 143, 206, 0.15);
+  color: #7B67A6;
+}
+
+.mood-badge.being_petted {
+  background: rgba(247, 188, 205, 0.15);
+  color: #E57B96;
+}
+
+/* ---- Play Button ---- */
+.play-button {
+  position: relative;
+  padding: 14px 36px;
+  background: linear-gradient(
+    135deg,
+    var(--lavender) 0%,
+    var(--lavender-soft) 100%
+  );
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow:
+    0 4px 14px rgba(157, 143, 206, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  outline: none;
+}
+
+.play-button:hover:not(:disabled) {
+  box-shadow:
+    0 6px 20px rgba(157, 143, 206, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.play-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+  box-shadow:
+    0 2px 8px rgba(157, 143, 206, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.play-button:disabled {
+  background: linear-gradient(
+    135deg,
+    var(--matcha) 0%,
+    var(--matcha-soft) 100%
+  );
+  cursor: not-allowed;
+  opacity: 0.7;
+  box-shadow:
+    0 2px 8px rgba(124, 182, 157, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.play-button:focus-visible {
+  box-shadow:
+    0 0 0 3px var(--sake),
+    0 0 0 5px var(--lavender),
+    0 4px 14px rgba(157, 143, 206, 0.35);
+}
+
+/* ---- Reset Link ---- */
+.reset-link {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-light);
+  opacity: 0.4;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.reset-link:hover {
+  opacity: 0.7;
+  background: rgba(45, 48, 71, 0.05);
+}
+
+/* ---- Tooltip / Instruction ---- */
+.instruction-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow:
+    0 4px 16px var(--shadow-zen),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  border: 1px solid rgba(212, 168, 83, 0.1);
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-light);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 520px) {
+  .game-scene {
+    padding: 2rem 1.5rem 1.5rem;
+    border-radius: 24px;
+    margin: 1rem;
+  }
+
+  .game-title {
+    font-size: 1.8rem;
+  }
+
+  .ceramic-bowl {
+    width: 80px;
+    height: 36px;
+  }
+
+  .feed-button {
+    padding: 12px 28px;
+    font-size: 1rem;
+  }
+
+  .play-button {
+    padding: 12px 28px;
+    font-size: 1rem;
+  }
+}
+
+/* ---- Reduced Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .feed-button,
+  .play-button,
+  .ceramic-bowl,
+  .bowl-food {
+    transition: none;
+  }
+
+  .sakura-petal {
+    display: none;
+  }
+}
+
+/* ---- High Contrast ---- */
+@media (prefers-contrast: high) {
+  :root {
+    --ink: #1A1B2E;
+    --coral: #D94B33;
+    --matcha: #3D7A5C;
+  }
+
+  .game-scene {
+    border: 2px solid var(--ink);
+  }
+
+  .feed-button,
+  .play-button {
+    border: 2px solid rgba(0, 0, 0, 0.3);
+  }
+}
