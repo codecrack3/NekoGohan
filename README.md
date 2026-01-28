@@ -2,7 +2,9 @@
 
 > A peaceful cat companion game with a Zen Kawaii aesthetic
 
-![Demo](./public/cat-feed.gif)
+<div align="center">
+  <img src="./public/cat-feed.gif" alt="Neko Gohan Demo" width="600"/>
+</div>
 
 Neko Gohan (猫ご飯) means "Cat Rice" — a relaxing interactive experience where you care for a ginger tabby cat through three simple interactions.
 
